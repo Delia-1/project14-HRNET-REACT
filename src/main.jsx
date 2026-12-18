@@ -1,17 +1,35 @@
 import { createRoot } from "react-dom/client";
-import { StrictMode } from "react";
+import { StrictMode, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import CreateEmployee from "./pages/CreateEmployee/CreateEmployee.jsx";
-import EmployeeList from "./pages/EmployeeList/EmployeeList.jsx";
+import { lazy } from "react";
+// import CreateEmployee from "./pages/CreateEmployee/CreateEmployee.jsx";
+// import EmployeeList from "./pages/EmployeeList/EmployeeList.jsx";
+
+const CreateEmployee = lazy(
+  () => import("./pages/CreateEmployee/CreateEmployee.jsx"),
+);
+const EmployeeList = lazy(
+  () => import("./pages/EmployeeList/EmployeeList.jsx"),
+);
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <CreateEmployee />,
+    // element: <CreateEmployee />,
+    element: (
+      <Suspense fallback={<div>Loading...</div>}>
+        <CreateEmployee />
+      </Suspense>
+    ),
   },
   {
     path: "/employee-list",
-    element: <EmployeeList />,
+    // element: <EmployeeList />,
+    element: (
+      <Suspense fallback={<div>Loading...</div>}>
+        <EmployeeList />
+      </Suspense>
+    ),
   },
 ]);
 
