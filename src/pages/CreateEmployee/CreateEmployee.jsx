@@ -4,11 +4,9 @@ import styles from "./createEmployee.module.css";
 import { useRef } from "react";
 import states from "./utils/states.js";
 import { getEmployees } from "./utils/sharedMethod.js";
-
-// test optimisation perfo formData vs autre methode
+import { Dropdown } from "@delia-1/light-react-dropdown";
+import "@delia-1/light-react-dropdown/style.css";
 const CreateEmployee = () => {
-  // const [employeesList, setEmployeesList] = useState([]);
-
   const modalRef = useRef(null);
 
   const handleSubmit = (e) => {
@@ -41,15 +39,23 @@ const CreateEmployee = () => {
     };
 
     const updatedEmployees = [...savedEmployees, newEmployee];
-    console.log("updated emp", updatedEmployees);
 
-    // setEmployeesList(updatedEmployees);
-    // console.log("emp list", employeesList);
     localStorage.setItem("employees", JSON.stringify(updatedEmployees));
-    //  sauf si erreur
     modalRef.current.showModal();
     form.reset();
   };
+
+  const stateOptions = states.map((state) => ({
+    label: state.name,
+    value: state.abbreviation,
+  }));
+  const departmentOptions = [
+    "Sales",
+    "Marketing",
+    "Engineering",
+    "Human Ressources",
+    "Legal",
+  ];
 
   return (
     <>
@@ -66,60 +72,62 @@ const CreateEmployee = () => {
           <label htmlFor="firstName" className={styles.label}>
             First Name
           </label>
-          <input type="text" name="firstName" />
+          <input type="text" name="firstName" required />
 
           <label htmlFor="lastName" className={styles.label}>
             Last Name
           </label>
-          <input type="text" name="lastName" />
+          <input type="text" name="lastName" required />
 
           <label htmlFor="dateOfBirth" className={styles.label}>
             Date of birth
           </label>
-          <input type="date" name="dateOfBirth" />
+          <input type="date" name="dateOfBirth" required />
 
           <label htmlFor="startDate" className={styles.label}>
             Start Date
           </label>
-          <input type="date" name="startDate" />
+          <input type="date" name="startDate" required />
 
           <fieldset className={styles.address}>
             <legend>Address</legend>
 
             <label htmlFor="street">Street</label>
-            <input name="street" type="text" />
+            <input name="street" type="text" required />
 
             <label htmlFor="city">City</label>
-            <input name="city" type="text" />
-
-            <label htmlFor="state">State</label>
-            <select id="state" name="state">
-              {states.map((state) => (
-                <option key={state.abbreviation}>{state.name}</option>
-              ))}
-            </select>
+            <input name="city" type="text" required />
+            <Dropdown
+              label="State"
+              options={stateOptions}
+              name="state"
+              customSelectLabel="Select your state"
+              required
+              styles={{
+                gap: "10px",
+              }}
+            />
 
             <label htmlFor="zipCode">Zip Code</label>
-            <input name="zipCode" type="number" />
+            <input name="zipCode" type="number" required />
           </fieldset>
+          <Dropdown
+            label="Department"
+            name="department"
+            options={departmentOptions}
+            customSelectLabel="Select your state"
+            styles={{ gap: "10px" }}
+          />
 
-          <label htmlFor="department" className={styles.label}>
-            Department
-          </label>
-          <select name="department" id="department">
-            <option>Sales</option>
-            <option>Marketing</option>
-            <option>Engineering</option>
-            <option>Human Resources</option>
-            <option>Legal</option>
-          </select>
           <button type="submit">Save</button>
         </form>
 
         <dialog className={styles.modal} ref={modalRef}>
           <div className={styles.modalContent}>Employee Created</div>
           <form method="dialog">
-            <button className={styles.modalCloseBtn}>X</button>
+            <button className={styles.modalCloseBtn} type="button">
+              X
+            </button>
           </form>
         </dialog>
       </div>
